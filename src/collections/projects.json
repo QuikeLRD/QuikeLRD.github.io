@@ -96,6 +96,28 @@
       "LPS22HH"
     ],
     "gallery": []
+  },
+  {
+    "slug": "drone-detection",
+    "name": "Portable Multi-Camera Drone Detection and Tracking System",
+    "description": "A portable computer-vision system that detects and tracks DJI Mavic drones using three camera nodes and an NVIDIA Jetson Orin Nano base station.",
+    "image": "/assets/images/projects/drone-detection/field-deployment.jpg",
+    "role": "Co-developed mechatronic system and computer vision",
+    "technologies": [
+      "Python",
+      "YOLO11s",
+      "TensorRT",
+      "NVIDIA Jetson Orin Nano",
+      "Raspberry Pi Compute Module 4",
+      "Arducam IMX477",
+      "GStreamer",
+      "UDP",
+      "PyQt",
+      "SQLite",
+      "PID Control",
+      "Computer Vision"
+    ],
+    "gallery": []
   }
      
   
