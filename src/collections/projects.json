@@ -75,7 +75,28 @@
       
       
     ]  
-  }  
+  },
+  {
+    "slug": "theblackdata",
+    "name": "TheBlackData Environmental Monitoring and BLE Gateway",
+    "description": "An STM32U585-based system that measures ambient light and atmospheric pressure, encrypts readings, and sends them to a Raspberry Pi gateway for terminal display or Bluetooth LE access.",
+    "image": "/assets/images/projects/theblackdata/cover.jpg",
+    "role": "Embedded firmware and gateway software development",
+    "technologies": [
+      "STM32U585",
+      "C",
+      "STM32 HAL",
+      "I2C",
+      "UART",
+      "AES-128",
+      "Raspberry Pi",
+      "Python",
+      "Bluetooth LE",
+      "VEML6030",
+      "LPS22HH"
+    ],
+    "gallery": []
+  }
      
   
 ]
