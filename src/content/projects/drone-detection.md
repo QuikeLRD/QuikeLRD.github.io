@@ -19,13 +19,13 @@ I co-developed this mechatronics thesis project with [David Alejandro Trejo Pér
 
 Each camera unit uses an Arducam IMX477 camera and a Raspberry Pi Compute Module 4 to capture and transmit video to a portable base station. An NVIDIA Jetson Orin Nano runs the detection pipeline. We trained a YOLO11s model, then optimized it with TensorRT in FP16 for embedded inference. The model processes the camera streams concurrently.
 
-When a drone is detected, its image position is sent to the corresponding camera unit. A PID-based visual-servoing controller moves the pan-tilt mechanism to keep the target in view. A Python/PyQt interface displays the feeds, issues visual and audio alerts, and records detections—including camera, confidence, and time—in SQLite, with report export.
+When a drone is detected, its image position is sent to the corresponding camera unit. A PID-based visual-servoing controller moves the pan-tilt mechanism to keep the target in view. A Python/PyQt interface displays the feeds, issues visual and audio alerts, and records detections including camera, confidence, and time in SQLite, with report export.
 
 The base station houses the processing hardware, display, and power system in a portable case; the camera units can be set up separately in the field.
 
 <figure class="my-8">
   <img src="/assets/images/projects/drone-detection/system-architecture.png" alt="Block diagram showing the camera, power, processing, movement, and operator-interface subsystems and their connections." class="w-full rounded-xl border border-neutral-300 dark:border-neutral-700" loading="lazy" decoding="async" />
-  <figcaption class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">System architecture diagram from the thesis (labels are in Spanish).</figcaption>
+  <figcaption class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">System architecture diagram.</figcaption>
 </figure>
 
 ## Results
