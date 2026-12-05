@@ -49,21 +49,21 @@ The system carries sensor readings from the STM32 to a Raspberry Pi, where they 
 #### Sensor readings
 
 <video controls preload="metadata" class="w-full rounded-xl">
-  <source src="/assets/videos/projects/theblackdata/FuncionamientoSensores.mp4" type="video/mp4" />
+  <source src="/assets/images/projects/theblackdata/FuncionamientoSensores.mp4" type="video/mp4" />
   Your browser does not support embedded video.
 </video>
 
 #### Translator device
 
 <video controls preload="metadata" class="w-full rounded-xl">
-  <source src="/assets/videos/projects/theblackdata/Funcionamiento-Translator-device.mp4" type="video/mp4" />
+  <source src="/assets/images/projects/theblackdata/Funcionamiento%20Translator%20device.mp4" type="video/mp4" />
   Your browser does not support embedded video.
 </video>
 
 #### BLE operation
 
 <video controls preload="metadata" class="w-full rounded-xl">
-  <source src="/assets/videos/projects/theblackdata/Funcionamiento-BLE.mp4" type="video/mp4" />
+  <source src="/assets/images/projects/theblackdata/Funcionamiento%20BLE.mp4" type="video/mp4" />
   Your browser does not support embedded video.
 </video>
 
