@@ -35,7 +35,15 @@ The base station houses the processing hardware, display, and power system in a 
 - Field tests detected a DJI Mavic 3 at **up to 100 m**, with about **60% confidence** at that distance. Detection farther away was intermittent and less confident.
 - The camera units operated for **more than five hours** per charge; the base station operated for **up to three hours**.
 
-The tests also exposed limitations: detections were less reliable close to the ground and at long range, and birds or cloud formations could still cause false positives. Night operation and rain protection were not validated.
+## Project demonstration
+
+<figure class="my-8">
+  <video controls preload="metadata" playsinline poster="/assets/images/projects/drone-detection/detection-results.jpg" class="w-full rounded-xl" aria-label="Video demonstration of the drone detection system.">
+    <source src="/assets/images/projects/drone-detection/Funcionamiento.mp4" type="video/mp4" />
+    Your browser does not support embedded video.
+  </video>
+  <figcaption class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">Live drone detection shown in the operator interface.</figcaption>
+</figure>
 
 <figure class="my-8">
   <img src="/assets/images/projects/drone-detection/base-station-setup.jpg" alt="The drone-detection base station arranged in an open portable case, with a display, keyboard, router, and electronics." class="w-full rounded-xl border border-neutral-300 dark:border-neutral-700" loading="lazy" decoding="async" />
