@@ -1,5 +1,6 @@
 ---
 import experiences from "../collections/experiences.json";
+import workExperiences from "../collections/work-experience.json";
 import AboutExperience from "../components/about-experience.astro";
 import PageHeading from "../components/page-heading.astro";
 import Layout from "../layouts/main.astro";
@@ -10,11 +11,11 @@ import Layout from "../layouts/main.astro";
   <section class="relative z-20 max-w-2xl mx-auto my-12 px-7 lg:px-0">
     <PageHeading
       title="About Me"
-      description="Mechatronics Engineering student passionate about embedded systems and hardware development."
+      description="Mechatronics Engineer passionate about embedded systems and hardware development."
     />
 
     <p class="mb-4 text-justify text-gray-600 dark:text-neutral-400">
-      Hi, I'm Luis Enrique Lerdo, a Mechatronics Engineering student in the final semesters of my degree, with a strong interest in embedded systems design and hardware development.
+      Hi, I'm Luis Enrique Lerdo, a Mechatronics engineer graduated, with a strong interest in embedded systems design and hardware development.
     </p>
     <p class="mb-4 text-justify text-gray-600 dark:text-neutral-400">
       I enjoy every stage of the process—from selecting components and creating schematics to designing PCBs, validating designs with laboratory instruments, and developing firmware for microcontrollers.
@@ -136,6 +137,30 @@ import Layout from "../layouts/main.astro";
         }
       }
     </style>
+
+    <h2 class="mt-5 mb-2 text-2xl font-bold lg:mt-10 sm:mt-6 dark:text-neutral-200">
+      Experience
+    </h2>
+    <div class="px-5 py-10">
+      {
+        workExperiences.map((experience) => {
+          return (
+            <div class="pb-10 border-l border-gray-200 last:border-l-0 dark:border-neutral-700">
+              <AboutExperience
+                dates={experience.dates}
+                role={experience.role}
+                company={experience.company}
+                description={experience.description}
+                highlights={experience.highlights}
+                logo={experience.logo}
+                logoAlt={experience.logoAlt}
+                location={experience.location}
+              />
+            </div>
+          )
+        })
+      }
+    </div>
 
     <h2 class="mt-5 mb-2 text-2xl font-bold lg:mt-10 sm:mt-6 dark:text-neutral-200">
       Education

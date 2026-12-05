@@ -1,0 +1,15 @@
+[
+  {
+    "dates": "November 2025 - Present",
+    "role": "Test Automation Scholar",
+    "company": "Honeywell · Part-time",
+    "location": "Mexico City Metropolitan Area · Hybrid",
+    "logo": "/assets/images/experiences/Honeywell%20technologies.jpg",
+    "logoAlt": "Honeywell logo",
+    "description": "Contribute to system verification and validation (V&V), as well as New Product Introduction (NPI), for smart electricity meters and central management platforms. Within an Agile/Scrum framework, I develop automated test scripts in Python using Selenium WebDriver, converting manual procedures into automated test suites. I execute end-to-end regression cycles and track defects in Jira to support reliable hardware-software integration and on-time releases.",
+    "highlights": [
+      "Integrated automation for 20+ stories across Git repositories using Python and Selenium WebDriver, reducing scripting turnaround from weeks to days and expanding automated test coverage.",
+      "Completed 30% of the critical regression scope for a release through structured root-cause analysis and debugging. This helped isolate hardware setup issues, script errors, and platform defects, preventing delivery delays."
+    ]
+  }
+]

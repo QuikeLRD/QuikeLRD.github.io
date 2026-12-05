@@ -1,10 +1,21 @@
 ---
-const { dates, degree, school, location, logo, role, company, description } = Astro.props;
+const {
+  dates,
+  degree,
+  school,
+  location,
+  logo,
+  logoAlt,
+  role,
+  company,
+  description,
+  highlights = []
+} = Astro.props;
 ---
 
 <div class="relative flex flex-col justify-start pl-12">
   <div class="absolute top-0 left-0 z-40 flex items-center justify-center -translate-x-1/2 bg-white border rounded-full dark:bg-neutral-950 w-20 h-20 border-neutral-300 dark:border-neutral-700">
-    <img src={logo} alt={company || school} class="w-16 h-16" />
+    <img src={logo} alt={logoAlt || company || school} class="w-16 h-16" />
   </div>
 
   <p class="text-xs uppercase text-neutral-400 dark:text-neutral-500 tracking-widest">
@@ -19,10 +30,6 @@ const { dates, degree, school, location, logo, role, company, description } = As
     <p class="mb-1 text-base font-semibold dark:text-neutral-200">{school}</p>
   )}
 
-  {location && (
-    <p class="text-xs text-neutral-400 dark:text-neutral-400">{location}</p>
-  )}
-
   {role && (
     <h3 class="my-1 text-lg font-bold dark:text-neutral-100">{role}</h3>
   )}
@@ -31,7 +38,19 @@ const { dates, degree, school, location, logo, role, company, description } = As
     <p class="mb-1 text-base font-semibold dark:text-neutral-200">{company}</p>
   )}
 
-  <p class="text-sm font-light text-neutral-600 dark:text-neutral-400">
-    {description}
-  </p>
+  {location && (
+    <p class="text-xs text-neutral-400 dark:text-neutral-400">{location}</p>
+  )}
+
+  {description && (
+    <p class="mt-2 text-sm font-light text-neutral-600 dark:text-neutral-400">
+      {description}
+    </p>
+  )}
+
+  {highlights.length > 0 && (
+    <ul class="mt-2 list-disc space-y-2 pl-5 text-sm font-light text-neutral-600 dark:text-neutral-400">
+      {highlights.map((highlight) => <li>{highlight}</li>)}
+    </ul>
+  )}
 </div>
