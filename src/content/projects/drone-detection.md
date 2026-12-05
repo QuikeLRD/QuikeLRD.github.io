@@ -13,7 +13,7 @@ keywords:
 
 ## What I did
 
-I co-developed this mechatronics thesis project with David Alejandro Trejo Pérez. Together, we designed, built, and field-tested a portable system for detecting and tracking commercial DJI Mavic drones using computer vision. The system combines three deployable camera units with a central processing station, operator interface, and event logging.
+I co-developed this mechatronics thesis project with [David Alejandro Trejo Pérez](https://www.linkedin.com/in/david-trejo-p). Together, we designed, built, and field-tested a portable system for detecting and tracking commercial DJI Mavic drones using computer vision. The system combines three deployable camera units with a central processing station, operator interface, and event logging.
 
 ## How I built it
 
@@ -30,12 +30,17 @@ The base station houses the processing hardware, display, and power system in a 
 
 ## Results
 
-- The thesis reports **25–30 FPS** while processing three video streams and an average **8.4 ms per inference frame** on the Jetson Orin Nano.
-- In the model test set, the reported recall was **92.4%**.
-- Field tests with a DJI Mavic 3 documented detection at **up to 100 m**, with about **60% confidence** at that distance. Detection farther away was intermittent and less confident.
+- The system processed three video streams at **25–30 FPS**, averaging **8.4 ms per inference frame** on the Jetson Orin Nano.
+- The model achieved **92.4% recall** on its test set.
+- Field tests detected a DJI Mavic 3 at **up to 100 m**, with about **60% confidence** at that distance. Detection farther away was intermittent and less confident.
 - The camera units operated for **more than five hours** per charge; the base station operated for **up to three hours**.
 
 The tests also exposed limitations: detections were less reliable close to the ground and at long range, and birds or cloud formations could still cause false positives. Night operation and rain protection were not validated.
+
+<figure class="my-8">
+  <img src="/assets/images/projects/drone-detection/base-station-setup.jpg" alt="The drone-detection base station arranged in an open portable case, with a display, keyboard, router, and electronics." class="w-full rounded-xl border border-neutral-300 dark:border-neutral-700" loading="lazy" decoding="async" />
+  <figcaption class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">Portable base station set up for field testing.</figcaption>
+</figure>
 
 <figure class="my-8">
   <img src="/assets/images/projects/drone-detection/tracking-node.jpg" alt="One camera tracking unit mounted on a tripod, with its camera in a motorized pan-tilt head." class="w-full rounded-xl border border-neutral-300 dark:border-neutral-700" loading="lazy" decoding="async" />
