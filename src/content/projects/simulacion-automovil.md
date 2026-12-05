@@ -1,33 +1,36 @@
 ---
 slug: simulacion-automovil
-title: Sistema de simulación de un automóvil basado en FPGA
-summary: En este proyecto se presenta el desarrollo de un sistema de simulación automotriz que integra diversas funcionalidades modernas, utilizando una tarjeta FPGA como núcleo de control.
+title: FPGA-Based Automotive Simulation System
+summary: An FPGA-based model vehicle that simulates modern automotive functions, including lighting, safety features, and reverse assistance.
 ---
 
-## ¿Qué se hizo?
+## What I Did
 
-A lo largo del proyecto trabajé en equipo con [Adrián Mondragon](https://www.linkedin.com/in/jes%C3%BAs-adri%C3%A1n-mondragon-ledesma-b683701a2/) con el objetivo de desarrollar un sistema de simulación automotriz sobre FPGA que integrara funciones modernas de un vehículo real, como encendido y apagado, luces interiores y exteriores, sensores de seguridad (cinturón y punto ciego), faros automáticos mediante LDR, limpiaparabrisas sensibles a humedad, indicadores en LEDs y buzzer de alerta, así como sensores ultrasónicos para maniobras de reversa.
+I worked with [Adrián Mondragon](https://www.linkedin.com/in/jes%C3%BAs-adri%C3%A1n-mondragon-ledesma-b683701a2/) to develop an FPGA-based automotive simulation system that integrates features found in modern vehicles. These include vehicle start and stop, interior and exterior lights, seat-belt and blind-spot safety sensors, automatic headlights using an LDR, moisture-sensitive windshield wipers, LED indicators and a warning buzzer, and ultrasonic sensors for reversing.
 
-## ¿Cómo se hizo?
+## How It Was Built
 
-Para llevar a cabo el proyecto se utilizó una tarjeta FPGA Cyclone IV programada en VHDL mediante el software Quartus. El desarrollo se realizó bajo un enfoque modular, dividiendo cada función del automóvil en bloques independientes (encendido, luces, sensores de punto ciego, luces intermitentes, faros, etc).
-El procedimiento incluyó: instalación y configuración del entorno de diseño, definición de entradas y salidas por módulo, programación en VHDL, simulaciones mediante testbench digital, síntesis del diseño y posterior implementación en hardware. Se emplearon sensores como LDR e IR, un ADC0804 para convertir señales analógicas a digitales, y diversos LEDs y buzzers. Finalmente, se verificó el funcionamiento real mediante pruebas físicas y comparación con las simulaciones, utilizando LEDs indicadores y herramientas de medición básicas.
+The system was implemented on a Cyclone IV FPGA board programmed in VHDL using Quartus. We followed a modular approach, dividing the vehicle's functions into independent blocks for startup, lighting, blind-spot sensing, turn signals, headlights, and other features.
 
-## Resultados obtenidos
+The workflow included setting up the design environment, defining each module's inputs and outputs, writing the VHDL, running digital testbench simulations, synthesizing the design, and implementing it in hardware. The system used LDR and infrared sensors, an ADC0804 to convert analog signals to digital, LEDs, and buzzers. We then tested the hardware and compared its behavior with the simulations, using indicator LEDs and basic measurement tools.
 
-El sistema diseñado cumplió con los objetivos de emular funcionalidades clave de un automóvil real dentro de una maqueta digital. Los niveles de iluminación detectados por el LDR se visualizaron correctamente en LEDs gracias al ADC0804, lo que permitió representar en tiempo real las condiciones del entorno. Se logró integrar con éxito los módulos de seguridad (cinturón y punto ciego), las luces automáticas e intermitentes, y el encendido del vehículo.
-Durante las pruebas se identificaron inconsistencias en la respuesta de los LEDs, atribuidas a fluctuaciones en la señal de entrada y a la falta de calibración del divisor de voltaje. No obstante, el diseño resultó válido y funcional, demostrando la viabilidad del enfoque modular en FPGA. Como áreas de mejora, se recomienda realizar calibraciones más precisas, simulaciones más detalladas y optimizar las conexiones para garantizar mayor estabilidad.
+## Results
 
-## Video explicativo
+The system met its goal of emulating key automotive functions in a model vehicle. The LDR's light-level readings were correctly displayed by LEDs through the ADC0804, representing ambient conditions in real time. We successfully integrated the seat-belt and blind-spot safety features, automatic headlights, turn signals, and vehicle startup.
+
+Testing revealed inconsistencies in the LED responses, which were attributed to input-signal fluctuations and an uncalibrated voltage divider. Despite these issues, the design functioned and demonstrated the feasibility of a modular FPGA-based approach. Further calibration, more detailed simulations, and improved wiring are recommended to increase stability.
+
+## Project Video
+
 <iframe
   width="560"
   height="315"
   src="https://www.youtube.com/embed/HNhlBs4aUqM"
-  title="Video explicativo"
+  title="FPGA-based automotive simulation system demonstration"
   frameborder="0"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowfullscreen
 ></iframe>
 
 
-> El código completo se encuentra en el repositorio al inicio de esta página.
+> The complete source code is available in the repository linked at the top of this page.
