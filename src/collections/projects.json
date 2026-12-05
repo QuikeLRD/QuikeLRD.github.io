@@ -82,6 +82,7 @@
     "description": "An STM32U585-based system that measures ambient light and atmospheric pressure, encrypts readings, and sends them to a Raspberry Pi gateway for terminal display or Bluetooth LE access.",
     "image": "/assets/images/projects/theblackdata/cover.jpg",
     "role": "Embedded firmware and gateway software development",
+    "repo": "https://github.com/QuikeLRD/Data-Acquisition-and-Transmission-System.git",
     "technologies": [
       "STM32U585",
       "C",
