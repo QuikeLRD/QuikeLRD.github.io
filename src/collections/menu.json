@@ -1,18 +1,18 @@
 [
 	{
-		"name": "Inicio",
+		"name": "Home",
 		"url": "/"
 	},
 	{
-		"name": "Documentación",
+		"name": "Documentation",
 		"url": "/posts"
 	},
 	{
-		"name": "Portafolio",
+		"name": "Portfolio",
 		"url": "/projects"
 	},
 	{
-		"name": "Acerca de",
+		"name": "About",
 		"url": "/about"
 	}
 ]

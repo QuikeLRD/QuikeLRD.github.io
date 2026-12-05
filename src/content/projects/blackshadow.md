@@ -1,42 +1,42 @@
 ---
 slug: blackshadow
-title: Desarrollo de un minisumo autonomo profesional para competencia
-summary: El proyecto consistió en el desarrollo de un robot minisumo autónomo, capaz de participar en competencias de sumo robótico. El sistema integra sensores para la detección de rivales y límites del área de combate, junto con una lógica de control eficiente que permite ejecutar maniobras ofensivas y defensivas en tiempo real.
+title: "BlackShadow: Development of a Professional Autonomous Mini-Sumo Robot"
+summary: This project involved developing an autonomous mini-sumo robot for competition. It uses sensors to detect opponents and arena boundaries, together with control logic for real-time offensive and defensive maneuvers.
 ---
 
-## ¿Qué se hizo?
+## Project Overview
 
-El proyecto consistió en el diseño y desarrollo de un robot minisumo autónomo, orientado a la competencia. El objetivo principal fue crear un sistema capaz de detectar oponentes, ejecutar maniobras evasivas y ofensivas, y evitar salir del área de combate mediante sensores de línea. Se buscó implementar una lógica eficiente que permitiera al robot tomar decisiones rápidas y adaptarse a diversas situaciones durante el enfrentamiento.
+The project focused on designing and developing an autonomous mini-sumo robot for competition. The goal was to build a system that could detect opponents, perform evasive and offensive maneuvers, and stay inside the arena using line sensors. Its control logic was designed to make quick decisions and adapt to changing match conditions.
 
-## ¿Comó se hizo?
+## How It Was Built
 
-Para el desarrollo del proyecto, primero se seleccionaron los componentes electrónicos adecuados para diseñar una tarjeta funcional. El proceso comenzó con la elaboración del diagrama esquemático utilizando el software Proteus. Una vez verificado el correcto funcionamiento del circuito, se procedió al diseño de la PCB en EAGLE, decidiendo emplear una placa de doble capa e incluir algunos componentes SMD con el objetivo de optimizar el espacio.
+Suitable electronic components were selected for a functional control board. The circuit schematic was created in Proteus and checked before a double-sided PCB was laid out in EAGLE. Some SMD components were used to save space.
 
-La PCB fue enviada a fabricación y, tras su entrega, se realizó el proceso de soldadura de cada componente. Durante la etapa inicial se presentaron fallos, por lo que se efectuaron diversas pruebas y correcciones hasta obtener una tarjeta funcional. Posteriormente, se implementó el código previamente desarrollado como parte del proceso de validación.
+After the PCB was fabricated, its components were soldered. Initial tests revealed faults, which were corrected through further testing until the board worked reliably. Previously developed firmware was then loaded to validate the board.
 
-Una vez comprobado el correcto funcionamiento de la tarjeta, se integraron los sensores y, a través de pruebas continuas en el dojo, se realizaron ajustes al código con el fin de optimizar el desempeño y lograr un minisumo autónomo competitivo.
+Once the board was working, the sensors were integrated and the robot was tested repeatedly in the sumo arena. The firmware was adjusted based on these tests to improve performance and competitiveness.
 
-## Resultados obtenidos
+## Results
 
-El robot minisumo desarrollado cumplió con los objetivos planteados, mostrando capacidad para detectar y atacar rivales, así como para evitar salirse del dojo mediante sus sensores de línea. La lógica de control permitió maniobras rápidas y una alta reactividad ante los cambios en el entorno. Se lograron ejecutar estrategias ofensivas y evasivas, adaptando los tiempos de giro según las condiciones observadas en las pruebas.
+The robot met its design goals: it could detect and attack opponents while using line sensors to stay inside the arena. Its control logic supported rapid responses to changing conditions and both offensive and evasive strategies. Turn timing was adjusted based on test observations.
 
-El proyecto se pondra a prueba en el torneo Robot Rumble7 este 10 de Octubre en el que se espera desempañar una participación competitiva y recabar información del combate para futuras mejoras en el prototipo. 
+The robot was scheduled to compete at Robot Rumble 7 on October 10. The event was expected to provide match data to guide future prototype improvements.
 
 
-## Videos del funcionamiento
+## Demonstration Video
 <iframe
   width="560"
   height="315"
   src="https://www.youtube.com/embed/_lvOW-Cvddo"
-  title="Video explicativo"
+  title="BlackShadow mini-sumo robot demonstration"
   frameborder="0"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowfullscreen>
 </iframe>
 <p style="text-align: center; font-style: italic; font-size: 1.05em;">
-  Prueba de detección de línea.
+  Line-detection test.
 </p>
 ---
 
-> Para ver de forma completa el desarrollo del proyecto, consulta la sección de documentación.
+> For a detailed account of the project, see the project documentation.
 

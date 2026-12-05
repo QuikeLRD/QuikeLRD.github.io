@@ -1,13 +1,13 @@
 ---
 layout: ../../layouts/post.astro
-title: BlackShadow "Desarrollo de un robot minisumo autónomo profesional"
-description: En este proyecto se presenta el desarrollo de un robot minisumo.
-dateFormatted: Agosto 28, 2025
+title: "BlackShadow: Development of a Professional Autonomous Mini-Sumo Robot"
+description: This project documents the development of an autonomous mini-sumo robot.
+dateFormatted: August 28, 2025
 ---
 
-<!-- Lightbox Modal global (solo una vez al inicio) y justificado global -->
+<!-- Shared lightbox modal and justified-text styles -->
 <style>
-.justificado {
+.justified {
   text-align: justify;
   font-size: 1.05em;
   line-height: 1.8;
@@ -60,137 +60,134 @@ function closeLightbox(event) {
   <img id="lightbox-img" class="lightbox-img" src="" alt="">
 </div>
 
-<div class="justificado">
+<div class="justified">
 
-# **Diagrama esquemático**
+# **Schematic Diagram**
 
 <div>
-  <img src="/assets/images/posts/blackshadowD/Schematic.png" alt="Diagrama esquemático" 
+  <img src="/assets/images/posts/blackshadowD/Schematic.png" alt="Mini-sumo control board schematic"
     style="max-width: 100%; height: auto; cursor: zoom-in;" 
     onclick="openLightbox(this.src, this.alt);">
   <p style="text-align: center; font-style: italic; font-size: 1.05em;">
-    Figura 1. Diagrama esquemático de la tarjeta de control del minisumo
+    Figure 1. Schematic of the mini-sumo control board.
   </p>
 </div>
 
-El diagrama esquemático de la tarjeta de control del minisumo se muestra en la figura 1. Este circuito puede dividirse en cinco etapas principales:
+Figure 1 shows the mini-sumo control board schematic. The circuit can be divided into five main stages:
 
 <ol>
   <li>
-    <b>Etapa de potencia:</b><br>
-    Encargada de controlar los actuadores (motores). Incluye el puente H y los componentes necesarios para garantizar el correcto funcionamiento y la entrega de corriente suficiente a los motores.
+    <b>Power stage:</b><br>
+    Controls the actuators (motors). It includes the H-bridge and the components needed for reliable operation and to supply sufficient current to the motors.
   </li>
   <li>
-    <b>Etapa de regulación:</b><br>
-    Regula el voltaje de entrada para suministrar una tensión estable de 5V, necesaria para alimentar la lógica y los componentes electrónicos del circuito.
+    <b>Voltage regulation stage:</b><br>
+    Regulates the input voltage to provide a stable 5 V supply for the logic and other electronic components.
   </li>
   <li>
-    <b>Etapa de control:</b><br>
-    Constituida por el microcontrolador, que actúa como el cerebro del sistema. Procesa las señales provenientes de los sensores, gestiona la lógica de operación y controla los motores.
+    <b>Control stage:</b><br>
+    Centers on the microcontroller, which processes sensor signals, runs the control logic, and drives the motors.
   </li>
   <li>
-    <b>Etapa de sensado:</b><br>
-    Integrada por sensores infrarrojos y conectores, permite la lectura de diversos periféricos y la detección del entorno, esencial para la toma de decisiones durante la competencia.
+    <b>Sensing stage:</b><br>
+    Uses infrared sensors and connectors to read peripherals and detect the surroundings, providing information needed for decisions during a match.
   </li>
   <li>
-    <b>Etapa de interfaz de usuario:</b><br>
-    Facilita la comunicación con el operador, mostrando información visual y permitiendo la configuración o indicación de diferentes estados que pueden presentarse a lo largo del combate.
+    <b>User interface stage:</b><br>
+    Provides visual status information and lets the operator configure or identify different states during a match.
   </li>
 </ol>
 
-Cada una de estas etapas cumple una función específica que contribuye al desempeño óptimo y seguro del minisumo durante la competencia.
+Each stage has a specific role in the robot's performance and safe operation during competition.
 
-## Etapa de Regulación
+## Voltage Regulation Stage
 
 <div>
-  <img src="/assets/images/posts/blackshadowD/Bateria.png" alt="Batería LiPo TATTU 450 mAh 3S" 
+  <img src="/assets/images/posts/blackshadowD/Bateria.png" alt="TATTU 450 mAh 3S LiPo battery"
     style="max-width: 100%; height: auto; cursor: zoom-in;" 
     onclick="openLightbox(this.src, this.alt);">
   <p style="text-align: center; font-style: italic; font-size: 1.05em;">
-    Figura 2. Batería LiPo TATTU 450 mAh 3S utilizada en el minisumo
+    Figure 2. TATTU 450 mAh 3S LiPo battery used in the mini-sumo robot.
   </p>
 </div>
 
-En esta etapa se localiza la entrada para la alimentación del circuito.  
-Dado que se requiere una fuente de energía independiente de la red AC, se optó por utilizar una batería LiPo de **3S**, capaz de proporcionar hasta **12.2 V** cuando está completamente cargada. La batería seleccionada fue el modelo **TATTU 450 mAh 3S**, mostrada en la *Figura 2*.  
+This stage includes the circuit's power input. Because the robot needs to operate independently of AC mains power, a **3S LiPo battery** was selected. It can provide up to **12.2 V** when fully charged. The selected model, **TATTU 450 mAh 3S**, is shown in *Figure 2*.
 
-Una vez definida la batería, se diseñó el circuito de regulación empleando un **regulador LM7805** y dos **diodos 1N4003**. Estos diodos cumplen la función de proteger el sistema contra inversión de polaridad y de salvaguardar al regulador y demás componentes en caso de picos de voltaje.  
+The voltage regulation circuit uses an **LM7805 regulator** and two **1N4003 diodes**. The diodes protect against reverse polarity and help protect the regulator and other components from voltage spikes.
 
-Finalmente, esta etapa incorpora dos **capacitores de 100 µF**, cuya función es filtrar el voltaje regulado, eliminando ruidos y pequeñas variaciones.
+Two **100 µF capacitors** filter the regulated voltage to reduce noise and small fluctuations.
 
-## Etapa de potencia
+## Power Stage
 
-Esta etapa se encarga de recibir señales de control del microcontrolador para decidir el sentido de giro y la velocidad de los motores, proporciona suficiente corriente y voltaje a los motores que el microcontrolador no puede entregar directamente, se seleccionó el [DRV8871](https://www.ti.com/product/DRV8871?utm_source=google&utm_medium=cpc&utm_campaign=asc-null-null-GPN_EN-cpc-pf-google-ww_en_cons&utm_content=DRV8871&ds_k=DRV8871&DCM=yes&gclsrc=aw.ds&gad_source=1&gad_campaignid=14388345080&gbraid=0AAAAAC068F0xJ3rT1tbuoAwJrG_XxBSnj&gclid=Cj0KCQjw_L_FBhDmARIsAItqgt6wGQYhOLwpQqJVhBRKdZShbvXQu-KxwfCC6zK3k0wVsP65_sEquZAaAmG3EALw_wcB#tech-docs) como driver de control de cada motor gracias a su capacidad para manejar hasta 3.6A de corriente y su amplio rango de voltaje el cual va desde 6.5V hasta 45V, de igual forma en el datasheet del componente se nos indica que se debe colocar una resistencia de 15Khz entre su pin ILIM y GND con la finalidad de limitar la corriente. Como recomendación se debe aislar la etapa de potencia de la de control mediante opto acopladores con la finalidad de evitar ruidos e interferencia que se pueda presentar en el futuro.
+This stage receives microcontroller control signals that set motor direction and speed. Because the microcontroller cannot supply the motors directly, each motor is driven by a [DRV8871](https://www.ti.com/product/DRV8871) motor driver. The DRV8871 supports peak currents up to 3.6 A and supply voltages from 6.5 V to 45 V. Its datasheet specifies a 15 kΩ resistor between ILIM and GND to set the current limit. As a future improvement, optocouplers could isolate the power and control stages to reduce electrical noise and interference.
 
-## Etapa de control
+## Control Stage
 
-La etapa de control principal está formada por el microcontrolador **PIC18F26K22**, que es el núcleo lógico del minisumo.  
-Sus funciones principales son:
+The control stage is built around the **PIC18F26K22** microcontroller, the robot's main processor. Its key functions are:
 
-- **Procesar señales de sensores** para interpretar el entorno.
-- **Tomar decisiones** (estrategia de combate, evasión, ataque).
-- **Controlar los motores** enviando señales a los drivers de potencia.
-- **Gestionar entradas y salidas** para interactuar con el usuario (botones, LEDs).
-- **Permitir programación y depuración** mediante el pin MCLR y el conector de programación.
+- **Process sensor signals** to interpret the surroundings.
+- **Make decisions** about attack and evasion strategies.
+- **Control the motors** by sending signals to the motor drivers.
+- **Manage inputs and outputs** for user interaction, including buttons and LEDs.
+- **Support programming and debugging** through the MCLR pin and programming connector.
 
-## Etapa interfaz de usuario
+## User Interface Stage
 
-Esta etapa está conformada por cinco diodos LED con sus respectivas resistencias, las cuales regulan el voltaje recibido para evitar daños en los componentes. Además, incorpora un DIP switch que funciona como medio de control para seleccionar las distintas rutinas que pueda ejecutar el minisumo.
+This stage contains five LEDs, each with a resistor to limit current and protect the components. A DIP switch lets the operator select the routines the robot can run.
 
-De los cinco diodos LED, el D1 se enciende en cuanto la tarjeta recibe alimentación, lo que resulta de gran utilidad como indicador de encendido y para la verificación inicial del correcto funcionamiento del sistema.
+LED D1 turns on when the board receives power, providing a power-on indicator and a quick check that the system is operating.
 
-## Etapa de sensado
+## Sensing Stage
 
 <div>
-  <img src="/assets/images/posts/blackshadowD/SensorIR.jpg" alt="Sensor infrarrojo JS40F utilizado en el minisumo"
+  <img src="/assets/images/posts/blackshadowD/SensorIR.jpg" alt="JS40F infrared sensor used in the mini-sumo robot"
     style="max-width: 100%; height: auto; cursor: zoom-in;"
     onclick="openLightbox(this.src, this.alt);">
   <p style="text-align: center; font-style: italic; font-size: 1.05em;">
-    Figura 3. Sensor infrarrojo JS40F utilizado en el minisumo
+    Figure 3. JS40F infrared sensor used in the mini-sumo robot.
   </p>
 </div>
 
-En esta etapa se encuentran los conectores destinados a la conexión de los diferentes sensores del minisumo. Para la detección del oponente se emplearon sensores de distancia digitales JS40F (figura 3), mientras que para la detección de la línea blanca y evitar que el robot salga del dojo se seleccionaron sensores de línea ML1.
+This stage provides connectors for the robot's sensors. Three JS40F digital distance sensors detect opponents (Figure 3), while two ML1 line sensors detect the white boundary and help keep the robot inside the arena.
 
-Asimismo, se incorporó un conector de VCC y GND con el propósito de alimentar de forma adecuada cada sensor. Durante la fase de desarrollo, el minisumo utiliza un total de tres sensores infrarrojos JS40F para detección de distancia y dos sensores ML1 para la detección de línea.
+A VCC/GND connector supplies power to the sensors. The prototype uses three JS40F infrared distance sensors and two ML1 line sensors.
 
-# **Diseño del PCB**
+# **PCB Design**
 
 <div>
-  <img src="/assets/images/posts/blackshadowD/PCB_layout.jpg" alt="Vista general del diseño de PCB" 
+  <img src="/assets/images/posts/blackshadowD/PCB_layout.jpg" alt="Overview of the PCB design"
     style="max-width: 100%; height: auto; cursor: zoom-in;" 
     onclick="openLightbox(this.src, this.alt);">
   <p style="text-align: center; font-style: italic; font-size: 1.05em;">
-    Figura 4. Vista general del diseño de PCB
+    Figure 4. Overview of the PCB design.
   </p>
 </div>
 
-Una vez verificada la funcionalidad del diagrama esquemático, se implementó el diseño en el software EAGLE. Considerando las restricciones de tamaño para competencias de minisumo (10 cm x 10 cm), se decidió utilizar componentes SMD para reducir el área ocupada por la PCB. Como resultado, la tarjeta tiene dimensiones finales de **6 cm x 4 cm**, lo que permite su instalación horizontal dentro del minisumo y deja espacio libre para otros elementos mecánicos.
+After the schematic was verified, the PCB was laid out in EAGLE. Mini-sumo competitions limit robots to **10 cm x 10 cm**, so SMD components were used to reduce the board's footprint. The finished PCB measures **6 cm x 4 cm** and fits horizontally inside the robot, leaving room for other mechanical components.
 
-La placa está diseñada en **dos capas**, lo que facilita el ruteo de señales y la separación adecuada entre líneas de potencia y señales de control, ayudando a minimizar interferencias y ruido eléctrico.  
+The **two-layer** board simplifies routing and separates power traces from control signals, helping reduce electrical interference and noise.
 
-La PCB se mando a fabricar en JLCPCB con la finalidad de evitar errores de fabricación y obtener un acabo profesional.
-En las figuras 3 a 5 se presenta la capa inferior y superior de la PCB.
+The PCB was manufactured by JLCPCB to reduce fabrication errors and achieve a professional finish. Figures 4–6 show the board design, including its bottom and top layers.
 
 <div>
-  <img src="/assets/images/posts/blackshadowD/BottomLayout.jpg" alt="Capa inferior de la PCB" 
+  <img src="/assets/images/posts/blackshadowD/BottomLayout.jpg" alt="Bottom layer of the PCB"
     style="max-width: 100%; height: auto; cursor: zoom-in;" 
     onclick="openLightbox(this.src, this.alt);">
   <p style="text-align: center; font-style: italic; font-size: 1.05em;">
-    Figura 5. Capa inferior de la PCB
+    Figure 5. Bottom layer of the PCB.
   </p>
 </div>
 
 <div>
-  <img src="/assets/images/posts/blackshadowD/TopLayout.jpg" alt="Capa superior de la PCB" 
+  <img src="/assets/images/posts/blackshadowD/TopLayout.jpg" alt="Top layer of the PCB"
     style="max-width: 100%; height: auto; cursor: zoom-in;" 
     onclick="openLightbox(this.src, this.alt);">
   <p style="text-align: center; font-style: italic; font-size: 1.05em;">
-    Figura 6. Capa superior de la PCB
+    Figure 6. Top layer of the PCB.
   </p>
 </div>
 
-# **Programación del microcontrolador**
+# **Microcontroller Programming**
 
-En el [repositorio](https://github.com/QuikeLRD/BlackShadow) se muestra el código completo del minisumo el cual fue programado mediante el IDE mikroC PRO for PIC debido a que está correctamente optimizado para trabajar con microcontroladores PIC de microchip, facilitando la tarea y reduciendo el tiempo.
+The complete mini-sumo source code is available in the [BlackShadow repository](https://github.com/QuikeLRD/BlackShadow). It was written in mikroC PRO for PIC, an IDE optimized for Microchip PIC microcontrollers that streamlines development.
 </div>
